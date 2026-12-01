@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ghanshyam Jadhav, Robotics Engineer</title>
+<meta name="description" content="Robotics engineer building and deploying ROS 2 autonomous mobile robots: Nav2, SLAM, RTAB-Map, multi-LiDAR perception and fleet integration.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Public+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#F2F5F8;--surface:#FFFFFF;--ink:#142231;--muted:#566677;--line:#D3DBE3;--accent:#0A6C96;--amber:#C98200;color-scheme:light;
+ --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--body:"Public Sans","Segoe UI",system-ui,sans-serif;
+ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1821;--surface:#15222D;--ink:#E7EEF4;--muted:#93A5B5;--line:#273746;--accent:#55B8DE;--amber:#F2B84B;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1821;--surface:#15222D;--ink:#E7EEF4;--muted:#93A5B5;--line:#273746;--accent:#55B8DE;--amber:#F2B84B;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:22px;padding-bottom:22px}
+.brand{font:700 1.05rem var(--display);color:var(--ink);text-decoration:none}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-weight:500;font-size:.95rem}
+nav a:hover{color:var(--ink)}
+.hero{padding:44px 0 28px}
+h1{font:700 clamp(2.3rem,6.2vw,4.1rem)/1.05 var(--display);letter-spacing:-.025em;margin:0 0 20px;max-width:16ch}
+.lead{font-size:1.15rem;color:var(--muted);max-width:60ch;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 20px;border-radius:8px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink)}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn:hover{border-color:var(--accent)}
+.sim{margin:40px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+canvas{display:block;width:100%;aspect-ratio:900/340;touch-action:pan-y;cursor:crosshair}
+.sim figcaption{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:12px 18px;border-top:1px solid var(--line);font-size:.88rem;color:var(--muted)}
+.sim #state{font-weight:600;color:var(--ink)}
+section{padding:56px 0 8px;display:grid;grid-template-columns:200px 1fr;gap:12px 40px}
+h2{font:700 1.45rem/1.2 var(--display);margin:0;letter-spacing:-.01em}
+h3{font:600 1.1rem/1.3 var(--display);margin:0}
+section>div>*:first-child{margin-top:0}
+.job{position:relative;padding:0 0 30px 26px;border-left:2px solid var(--line)}
+.job::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--bg)}
+.job:last-child{padding-bottom:0}
+.meta{color:var(--muted);font-size:.92rem;margin:2px 0 10px}
+ul{margin:0;padding-left:1.15rem}
+li{margin:0 0 6px;max-width:68ch}
+.work{border-top:1px solid var(--line);padding:22px 0}
+.work:first-child{border-top:0;padding-top:0}
+.work p{margin:6px 0 8px;max-width:64ch}
+.tech{color:var(--muted);font-size:.9rem}
+dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:22px 32px}
+dt{font-weight:600;margin-bottom:2px}
+dd{margin:0;color:var(--muted)}
+.edu p{margin:0 0 10px}
+.contact-list{display:flex;flex-direction:column;gap:6px;font-size:1.1rem}
+footer{padding:64px 0 40px;color:var(--muted);font-size:.9rem}
+@media (max-width:760px){section{grid-template-columns:1fr;gap:20px}dl{grid-template-columns:1fr}h1{max-width:none}}
+:root{--hbg:color-mix(in srgb,var(--bg) 86%,transparent);--shadow:0 1px 2px rgba(20,34,49,.06),0 18px 40px -16px rgba(20,34,49,.28)}
+body{overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--hbg);backdrop-filter:blur(12px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--hbg);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{padding-top:12px;padding-bottom:12px}
+.tools{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+nav a{padding:6px 0}
+nav a.on{color:var(--ink);box-shadow:inset 0 -2px var(--accent)}
+.theme{font:600 .85rem var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
+.theme:hover{border-color:var(--accent)}
+.hero{position:relative;isolation:isolate;padding:68px 0 40px}
+.hero::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background-image:radial-gradient(var(--line) 1.3px,transparent 1.4px);background-size:26px 26px;-webkit-mask-image:linear-gradient(#000 30%,transparent 95%);mask-image:linear-gradient(#000 30%,transparent 95%)}
+.pill{display:inline-flex;align-items:center;gap:9px;margin:0 0 22px;padding:6px 15px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:.88rem;color:var(--muted)}
+.pill i{width:8px;height:8px;border-radius:50%;background:#2FA866}
+h1{font-size:clamp(2.7rem,7.2vw,5rem);max-width:14ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none}
+.chips li,.tech span{margin:0;padding:4px 13px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:.85rem;color:var(--ink)}
+.btn{transition:transform .15s,border-color .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.sim{border-radius:20px;box-shadow:var(--shadow)}
+section{padding-top:80px}
+h2{padding-top:16px}
+h2::before{content:"";position:absolute;top:0;left:0;width:30px;height:3px;border-radius:2px;background:var(--accent)}
+.work,.work:first-child{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:24px 26px;margin:0 0 16px;transition:border-color .2s,box-shadow .2s}
+.work:hover{border-color:var(--accent);box-shadow:var(--shadow)}
+.work h3{display:flex;align-items:center;gap:10px}
+.work h3::before{content:"";width:4px;height:1.1em;border-radius:2px;background:var(--accent)}
+.job{padding-bottom:34px}
+dl>div{padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+#contact>div{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:30px 32px;box-shadow:var(--shadow)}
+.contact-list a:first-child{font:700 clamp(1.25rem,3.6vw,2rem) var(--display);text-decoration:none}
+.feature,.feature:first-child{display:grid;grid-template-columns:1.35fr 1fr;padding:0;overflow:hidden}
+.feature .media{position:relative;background:#0B1218;min-height:260px}
+.feature video{display:block;width:100%;height:100%;object-fit:cover}
+.feature .body{padding:26px 28px;display:flex;flex-direction:column;justify-content:center}
+.live{position:absolute;left:14px;top:14px;padding:4px 11px;border-radius:999px;background:rgba(14,24,33,.78);color:#fff;font-size:.78rem;font-weight:600;backdrop-filter:blur(6px)}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gallery figure{margin:0}
+.gallery a{display:block;overflow:hidden;border-radius:16px;border:1px solid var(--line);aspect-ratio:3/4;background:var(--surface)}
+.gallery img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.gallery a:hover img{transform:scale(1.04)}
+.gallery figcaption{padding:10px 2px 0;font-size:.9rem;color:var(--muted)}
+@media (max-width:760px){.feature,.feature:first-child{grid-template-columns:1fr}.feature .media{aspect-ratio:16/9;min-height:0}.gallery{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.gallery{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.gallery img,.btn{transition:none}.gallery a:hover img,.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#top">Ghanshyam Jadhav</a>
+  <div class="tools"><nav aria-label="Sections"><a href="#work">Work</a><a href="#gallery">Gallery</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav><button class="theme" id="theme" type="button" aria-label="Switch between light and dark theme">Light / Dark</button></div>
+</div></header>
+
+<main id="top">
+<div class="wrap">
+  <div class="hero">
+    <p class="pill"><i></i>Currently at Novus Hitech Robotics</p>
+    <h1>Robots that find their way around real sites.</h1>
+    <p class="lead">I’m Ghanshyam Jadhav, a robotics engineer. I design, deploy and troubleshoot ROS 2 autonomous mobile robots, from SLAM and navigation to fleet management integration.</p>
+    <ul class="chips" aria-label="Core technologies"><li>ROS 2 Humble</li><li>Nav2</li><li>SLAM</li><li>RTAB-Map</li><li>3D LiDAR</li><li>Fleet management</li></ul>
+    <div class="cta">
+      <a class="btn primary" href="mailto:ghanshyamjadhav755@gmail.com">Email me</a>
+      <a class="btn" href="https://github.com/GHANSHYAM-13" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/ghanshyam13/" rel="noopener">LinkedIn</a>
+    </div>
+    <figure class="sim">
+      <canvas id="scan" role="img" aria-label="Simulation of a mobile robot driving through a warehouse map while its 2D LiDAR scans the walls"></canvas>
+      <figcaption><span>Live 2D LiDAR simulation. Move your cursor over the map to drop an obstacle in the robot’s path.</span><span id="state">Navigating</span></figcaption>
+    </figure>
+  </div>
+
+  <section id="work">
+    <h2>Selected work</h2>
+    <div>
+      <article class="work feature">
+        <div class="media"><video muted loop playsinline preload="metadata" poster="assets/cleaning-robot-poster.jpg" aria-label="The cleaning robot driving across a large hall floor"><source src="assets/cleaning-robot.mp4" type="video/mp4"></video><span class="live">Test run</span></div>
+        <div class="body">
+        <h3>Autonomous Cleaning Robot</h3>
+        <p>A Nav2-based cleaning robot that maps indoor spaces with SLAM and covers a whole floor with a boustrophedon (zigzag) coverage planner. It docks itself to charge using the OpenNav docking server.</p>
+        <div class="tech">ROS 2 Humble, Nav2, SLAM, OpenNav Docking, coverage planning</div>
+        </div>
+      </article>
+      <article class="work">
+        <h3>Autonomous Mobile Robot platform</h3>
+        <p>Several AMR versions built for industrial navigation. They combine multiple LiDARs and depth cameras for redundancy and obstacle detection, and include a custom lifting system integrated with Nav2.</p>
+        <div class="tech">ROS 2 Humble, multi-LiDAR, depth cameras, tf2, Nav2</div>
+      </article>
+      <article class="work">
+        <h3>AMR deployment and fleet integration</h3>
+        <p>Site commissioning and testing of AMRs, connected to a fleet management system with multi-robot traffic control. Localization runs on RTAB-Map with 3D LiDAR, and the robots talk to external devices on site.</p>
+        <div class="tech">FMS, traffic management, RTAB-Map, 3D LiDAR, device communication</div>
+      </article>
+      <article class="work">
+        <h3>Differential drive robot simulation</h3>
+        <p>A personal project for developing and testing navigation in simulation before touching hardware.</p>
+        <div class="tech">ROS 2, Gazebo, RViz</div>
+      </article>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <h2>On the floor</h2>
+    <div class="gallery">
+      <figure><a href="assets/amr-manipulator.jpg" target="_blank" rel="noopener"><img src="assets/amr-manipulator.jpg" alt="A six-axis robot arm mounted on a white autonomous mobile robot base in a lab" loading="lazy" style="object-position:50% 45%"></a><figcaption>Robot arm on an AMR base</figcaption></figure>
+      <figure><a href="assets/amr-factory.jpg" target="_blank" rel="noopener"><img src="assets/amr-factory.jpg" alt="An autonomous mobile robot with blue underglow carrying a cast metal part on a factory floor" loading="lazy" style="object-position:50% 62%"></a><figcaption>AMR moving a part on a factory floor</figcaption></figure>
+      <figure><a href="assets/automation-expo.jpg" target="_blank" rel="noopener"><img src="assets/automation-expo.jpg" alt="Ghanshyam Jadhav standing beside an industrial robot arm inside a glass cell at an automation expo" loading="lazy"></a><figcaption>At an industrial automation expo</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <div>
+      <div class="job">
+        <h3>System &amp; Solution Integration Engineer</h3>
+        <p class="meta">Novus Hitech Robotics Pvt. Ltd., Gurgaon. July 2026 to present</p>
+        <ul>
+          <li>Lead AMR deployments at customer sites: commissioning, testing and validation.</li>
+          <li>Integrate AMRs with the fleet management system, including multi-robot traffic management.</li>
+          <li>Tune RTAB-Map 3D SLAM with 3D LiDARs and troubleshoot field issues to keep robots running.</li>
+          <li>Connect AMRs to external devices and industrial equipment.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <h3>Robotics Engineer</h3>
+        <p class="meta">SVR Robotics Pvt. Ltd. March 2025 to June 2026</p>
+        <ul>
+          <li>Architected multiple AMR versions on ROS 2 Humble with multi-LiDAR and depth camera perception.</li>
+          <li>Built a Nav2 cleaning robot with SLAM mapping and zigzag coverage for complete floor cleaning.</li>
+          <li>Implemented autonomous charging with the OpenNav docking server.</li>
+          <li>Designed the full lifting mechanism and integrated it with Nav2.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <h3>Robotics Intern</h3>
+        <p class="meta">SVR Robotics Pvt. Ltd., Pune</p>
+        <ul><li>Worked with ROS 2, Gazebo and RViz on Linux, and learned SLAM and Nav2 tuning, wiring and robot hardware.</li></ul>
+      </div>
+      <div class="job">
+        <h3>Robotics Intern</h3>
+        <p class="meta">Techsmith’s Workshop Pvt. Ltd. September 2024</p>
+        <ul><li>Designed a filament recycling machine in Fusion 360 and AutoCAD.</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <dl>
+      <div><dt>Robotics software</dt><dd>ROS 2 Humble, Nav2, OpenNav Docking, SLAM, RTAB-Map, tf2</dd></div>
+      <div><dt>Perception</dt><dd>2D and 3D LiDAR, multi-LiDAR integration, depth cameras, sensor fusion</dd></div>
+      <div><dt>Fleet and integration</dt><dd>Fleet management systems, multi-robot traffic management, external device communication, deployment and troubleshooting</dd></div>
+      <div><dt>Programming</dt><dd>Python, C++, embedded systems concepts, Linux, Git</dd></div>
+      <div><dt>Simulation and debugging</dt><dd>Gazebo, RViz, RQt, PlotJuggler</dd></div>
+      <div><dt>Hardware and design</dt><dd>Electronics, wiring, motor drivers, PCB basics, Fusion 360, AutoCAD</dd></div>
+    </dl>
+  </section>
+
+  <section id="education" class="edu">
+    <h2>Education</h2>
+    <div>
+      <p><strong>B.Tech in Robotics &amp; Automation</strong>, MET’s IOT, Nashik, 2021 to 2025. GPA 8.5/10.</p>
+      <p><strong>Competitions:</strong> eYantra Robotics Competition at IIT Bombay (2024), Flipkart Grid 4.0 Robotics Challenge.</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <div>
+      <p>Open to robotics roles in AMR navigation, perception and deployment.</p>
+      <div class="contact-list">
+        <a href="mailto:ghanshyamjadhav755@gmail.com">ghanshyamjadhav755@gmail.com</a>
+        <a href="https://www.linkedin.com/in/ghanshyam13/" rel="noopener">linkedin.com/in/ghanshyam13</a>
+        <a href="https://github.com/GHANSHYAM-13" rel="noopener">github.com/GHANSHYAM-13</a>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="wrap">© 2026 Ghanshyam Jadhav</div></footer>
+
+<script>
+(function(){
+  var cv=document.getElementById('scan'),ctx=cv.getContext('2d'),stateEl=document.getElementById('state');
+  var LW=900,LH=340,RAYS=150,RANGE=250;
+  var rects=[[110,50,250,60],[110,230,250,60],[470,40,60,100],[470,210,60,100],[640,60,120,60],[640,230,120,60],
+    [0,-10,LW,10],[0,LH,LW,10],[-10,0,10,LH],[LW,0,10,LH]];
+  var path=[[50,170],[830,170],[830,310],[50,310]];
+  var bot={x:50,y:170,a:0,seg:0},obs=null,blocked=false,last=0,trail=[];
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var css=getComputedStyle(document.documentElement);
+  function col(n){return css.getPropertyValue(n).trim();}
+
+  function hitRect(ox,oy,dx,dy,r){
+    var t0=0,t1=RANGE,x2=r[0]+r[2],y2=r[1]+r[3],t,a,b;
+    if(Math.abs(dx)<1e-9){if(ox<r[0]||ox>x2)return RANGE;}
+    else{a=(r[0]-ox)/dx;b=(x2-ox)/dx;if(a>b){t=a;a=b;b=t;}t0=Math.max(t0,a);t1=Math.min(t1,b);}
+    if(Math.abs(dy)<1e-9){if(oy<r[1]||oy>y2)return RANGE;}
+    else{a=(r[1]-oy)/dy;b=(y2-oy)/dy;if(a>b){t=a;a=b;b=t;}t0=Math.max(t0,a);t1=Math.min(t1,b);}
+    return t0<=t1?t0:RANGE;
+  }
+  function hitCircle(ox,oy,dx,dy,c,rad){
+    var fx=ox-c.x,fy=oy-c.y,b=fx*dx+fy*dy,cc=fx*fx+fy*fy-rad*rad,d=b*b-cc;
+    if(d<0)return RANGE;var t=-b-Math.sqrt(d);return t>=0&&t<RANGE?t:RANGE;
+  }
+  function cast(ang){
+    var dx=Math.cos(ang),dy=Math.sin(ang),best=RANGE,i,t;
+    for(i=0;i<rects.length;i++){t=hitRect(bot.x,bot.y,dx,dy,rects[i]);if(t<best)best=t;}
+    if(obs){t=hitCircle(bot.x,bot.y,dx,dy,obs,15);if(t<best)best=t;}
+    return best;
+  }
+  function angLerp(a,b,k){var d=Math.atan2(Math.sin(b-a),Math.cos(b-a));return a+d*k;}
+
+  function step(dt){
+    var tgt=path[(bot.seg+1)%path.length],dx=tgt[0]-bot.x,dy=tgt[1]-bot.y,dist=Math.hypot(dx,dy);
+    bot.a=angLerp(bot.a,Math.atan2(dy,dx),Math.min(1,dt*6));
+    var near=RANGE,i,off;
+    for(i=-6;i<=6;i++){off=i*0.06;near=Math.min(near,cast(bot.a+off));}
+    var nowBlocked=near<48;
+    if(nowBlocked!==blocked){blocked=nowBlocked;stateEl.textContent=blocked?'Obstacle ahead, robot stopped':'Navigating';}
+    if(blocked)return;
+    var mv=Math.min(dist,95*dt);
+    bot.x+=dx/dist*mv;bot.y+=dy/dist*mv;trail.push([bot.x,bot.y]);if(trail.length>90)trail.shift();
+    if(dist-mv<1)bot.seg=(bot.seg+1)%path.length;
+  }
+
+  function draw(){
+    var dpr=window.devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;
+    if(cv.width!==Math.round(w*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);}
+    var s=cv.width/LW;ctx.setTransform(s,0,0,s,0,0);
+    ctx.clearRect(0,0,LW,LH);
+    var line=col('--line'),acc=col('--accent'),amb=col('--amber'),ink=col('--muted'),i;
+    ctx.fillStyle=line;
+    for(i=0;i<6;i++){var r=rects[i];ctx.fillRect(r[0],r[1],r[2],r[3]);}
+    ctx.strokeStyle=line;ctx.lineWidth=1.5;ctx.setLineDash([6,8]);ctx.beginPath();
+    ctx.moveTo(path[0][0],path[0][1]);for(i=1;i<path.length;i++)ctx.lineTo(path[i][0],path[i][1]);ctx.closePath();ctx.stroke();ctx.setLineDash([]);
+    ctx.setLineDash([3,7]);ctx.strokeStyle=acc;ctx.lineWidth=1;ctx.globalAlpha=.22;
+    [83,166,250].forEach(function(r){ctx.beginPath();ctx.arc(bot.x,bot.y,r,0,6.283);ctx.stroke();});ctx.setLineDash([]);
+    ctx.fillStyle=amb;trail.forEach(function(p,k){ctx.globalAlpha=k/trail.length*.45;ctx.beginPath();ctx.arc(p[0],p[1],3,0,6.283);ctx.fill();});ctx.globalAlpha=1;
+    var pts=[];
+    for(i=0;i<RAYS;i++){var a=i/RAYS*Math.PI*2,t=cast(a);pts.push([bot.x+Math.cos(a)*t,bot.y+Math.sin(a)*t,t<RANGE]);}
+    ctx.globalAlpha=.13;ctx.fillStyle=acc;ctx.beginPath();ctx.moveTo(bot.x,bot.y);
+    pts.forEach(function(p){ctx.lineTo(p[0],p[1]);});ctx.closePath();ctx.fill();
+    ctx.globalAlpha=.9;ctx.fillStyle=acc;
+    pts.forEach(function(p){if(p[2]){ctx.beginPath();ctx.arc(p[0],p[1],1.8,0,6.283);ctx.fill();}});
+    ctx.globalAlpha=1;
+    if(obs){ctx.strokeStyle=amb;ctx.lineWidth=2;ctx.beginPath();ctx.arc(obs.x,obs.y,15,0,6.283);ctx.stroke();}
+    ctx.fillStyle=amb;ctx.beginPath();ctx.arc(bot.x,bot.y,10,0,6.283);ctx.fill();
+    ctx.strokeStyle=col('--surface');ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(bot.x,bot.y);
+    ctx.lineTo(bot.x+Math.cos(bot.a)*10,bot.y+Math.sin(bot.a)*10);ctx.stroke();
+  }
+  function frame(ts){
+    var dt=Math.min(.05,(ts-last)/1000||0);last=ts;step(dt);draw();requestAnimationFrame(frame);
+  }
+  cv.addEventListener('pointermove',function(e){
+    var r=cv.getBoundingClientRect();obs={x:(e.clientX-r.left)/r.width*LW,y:(e.clientY-r.top)/r.height*LH};
+    if(reduce)draw();
+  });
+  cv.addEventListener('pointerleave',function(){obs=null;if(reduce)draw();});
+  window.addEventListener('resize',function(){if(reduce)draw();});
+  if(reduce){stateEl.textContent='Animation paused (reduced motion)';draw();}
+  else requestAnimationFrame(frame);
+  document.querySelectorAll('.tech').forEach(function(el){el.innerHTML=el.textContent.split(', ').map(function(t){return '<span>'+t+'</span>';}).join('');el.style.cssText='display:flex;flex-wrap:wrap;gap:8px';});
+  var root=document.documentElement;
+  document.getElementById('theme').addEventListener('click',function(){
+    var dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme=dark?'light':'dark';if(reduce)draw();
+  });
+  var links={};document.querySelectorAll('nav a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)Object.keys(links).forEach(function(k){links[k].classList.toggle('on',k===e.target.id);});});},{rootMargin:'-40% 0px -55% 0px'});
+  ['work','gallery','experience','skills','contact'].forEach(function(id){var s=document.getElementById(id);if(s)io.observe(s);});
+  var vid=document.querySelector('.feature video');
+  if(vid){
+    if(reduce){vid.controls=true;}
+    else{new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){var p=vid.play();if(p&&p.catch)p.catch(function(){vid.controls=true;});}else vid.pause();
+    });},{threshold:.4}).observe(vid);}
+  }
+})();
+</script>
+</body>
+</html>
